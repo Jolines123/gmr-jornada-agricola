@@ -41,11 +41,28 @@ const PERIODOS = [
 
 let periodoIdx = 0; // índice en PERIODOS
 // datos[periodoKey][actividadId][dia] = horas
-const datos = {};
+let datos = {};
 
 let modalActIdx = null;
 let modalDay    = null;
 let selectedHour = null;
+
+// --- PERSISTENCIA (LOCALSTORAGE) ---
+function loadData() {
+  const guardado = localStorage.getItem('gmr_jornada_datos');
+  if (guardado) {
+    try {
+      datos = JSON.parse(guardado);
+    } catch (e) {
+      console.error('Error cargando datos', e);
+      datos = {};
+    }
+  }
+}
+
+function saveData() {
+  localStorage.setItem('gmr_jornada_datos', JSON.stringify(datos));
+}
 
 // --- HELPERS ---
 function periodoKey(p) { return `${p.y}-${p.m}`; }
@@ -273,6 +290,7 @@ function confirmModal() {
   } else {
     delete datos[key][act.id][modalDay];
   }
+  saveData(); // Guardar cambios en el dispositivo
   closeModal();
   buildTable();
   showToast(`✓ ${act.codigo} día ${modalDay}: ${selectedHour ? fmtNum(selectedHour)+' h' : 'borrado'}`, 'success');
@@ -495,6 +513,8 @@ function toggleSidebar() {
 
 // --- INIT ---
 document.addEventListener('DOMContentLoaded', () => {
+  loadData(); // Cargar datos guardados previamente
+
   // Set default periodo to current or closest
   const now = new Date();
   const nowM = now.getMonth(), nowY = now.getFullYear();
