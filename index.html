@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GMR Canarias · Horas – Dietario</title>
+  <meta name="description" content="Aplicación de registro de jornada agrícola GMR Canarias. Control de horas por actividad y mes." />
+  <meta name="theme-color" content="#1a1d27" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GMR Horas" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== SIDEBAR ========== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">GMR</div>
+      <span class="logo-text">Canarias</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">DASHBOARDS</div>
+      <a href="#" class="nav-item" id="nav-home">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </a>
+      <a href="#" class="nav-item active" id="nav-dietario">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+        Dietario
+      </a>
+      <a href="#" class="nav-item" id="nav-tiempo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Tu tiempo
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-avatar">PC</div>
+      <div class="user-info">
+        <span class="user-name">Usuario</span>
+        <span class="user-role">Capataz Agrícola</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========== MAIN ========== -->
+  <main class="main-content" id="mainContent">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+      <div class="topbar-title">
+        <h1>HORAS</h1>
+        <span class="topbar-subtitle">Dietario</span>
+      </div>
+      <div class="topbar-right">
+        <span class="version-badge">v1.2.0</span>
+        <span class="last-login" id="lastLogin">Última conexión: cargando...</span>
+      </div>
+    </header>
+
+    <!-- INFO BAR -->
+    <div class="infobar">
+      <div class="infobar-left">
+        <div class="info-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span><strong>Código:</strong> 110B</span>
+        </div>
+        <div class="info-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span><strong>Centro:</strong> ALMACÉN SC</span>
+        </div>
+        <div class="info-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span><strong>Área:</strong> AGRICULTURA</span>
+        </div>
+        <div class="info-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          <span><strong>Jornada:</strong> Completa</span>
+        </div>
+      </div>
+      <div class="infobar-right">
+        <div class="progress-container">
+          <div class="progress-header">
+            <span class="progress-objective">Objetivo: 150,00 h</span>
+            <span class="progress-remaining" id="progressLabel">Restantes: — h</span>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+          </div>
+          <div class="progress-pct" id="progressPct">0%</div>
+        </div>
+        <div class="status-pills">
+          <div class="status-pill green">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            AL DÍA
+          </div>
+          <div class="status-pill orange">+ EXTRAS: <span id="extrasHours">0,0 h</span></div>
+          <div class="status-pill blue">COMPENSADAS: <span id="compensadasHours">0,0 h</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD SUMMARY CARDS -->
+    <section class="summary-cards" id="summaryCards">
+      <div class="summary-card card-total">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="card-content">
+          <span class="card-label">Horas Totales Mes</span>
+          <span class="card-value" id="cardTotal">0,0 h</span>
+        </div>
+      </div>
+      <div class="summary-card card-objetivo">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <div class="card-content">
+          <span class="card-label">Objetivo Mensual</span>
+          <span class="card-value">150,0 h</span>
+        </div>
+      </div>
+      <div class="summary-card card-restantes">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="card-content">
+          <span class="card-label">Horas Restantes</span>
+          <span class="card-value" id="cardRestantes">150,0 h</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERIOD SELECTOR -->
+    <section class="period-selector" id="periodSelector">
+      <div class="period-left">
+        <label class="period-label">Periodo:</label>
+        <select id="selectMes" class="period-select">
+          <option value="4" data-year="2026">Mayo 2026</option>
+          <option value="5" data-year="2026">Junio 2026</option>
+          <option value="6" data-year="2026">Julio 2026</option>
+          <option value="7" data-year="2026">Agosto 2026</option>
+          <option value="8" data-year="2026">Septiembre 2026</option>
+          <option value="9" data-year="2026">Octubre 2026</option>
+          <option value="10" data-year="2026">Noviembre 2026</option>
+          <option value="11" data-year="2026">Diciembre 2026</option>
+          <option value="0" data-year="2027">Enero 2027</option>
+          <option value="1" data-year="2027">Febrero 2027</option>
+        </select>
+        <button class="btn-nav" id="btnPrevMes" title="Mes anterior">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="btn-nav" id="btnNextMes" title="Mes siguiente">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="period-right">
+        <button class="btn-export" id="btnExportCSV" title="Exportar CSV">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          CSV
+        </button>
+        <button class="btn-export btn-pdf" id="btnExportPDF" title="Generar informe PDF">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Generar Informe PDF
+        </button>
+        <button class="btn-export btn-email" id="btnEmail" title="Enviar por email">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Enviar Email
+        </button>
+      </div>
+    </section>
+
+    <!-- GRID TABLE CONTAINER -->
+    <section class="grid-section">
+      <div class="filter-row">
+        <input type="text" id="filterActividad" class="filter-input" placeholder="Filtrar por código..." />
+        <div class="legend-row">
+          <span class="legend-item legend-domingo">Dom/Festivo</span>
+          <span class="legend-item legend-hoy">Hoy</span>
+          <span class="legend-item legend-filled">Con horas</span>
+        </div>
+      </div>
+      <div class="table-wrapper" id="tableWrapper">
+        <table class="grid-table" id="gridTable">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+          <tfoot id="tableFoot"></tfoot>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== MODAL: SELECTOR NUMÉRICO ========== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-activity" id="modalActivity"></span>
+          <span class="modal-date" id="modalDate"></span>
+        </div>
+        <button class="modal-close" id="modalClose">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="modal-subtitle">Selecciona las horas registradas:</p>
+      <div class="hours-grid" id="hoursGrid"></div>
+      <div class="modal-footer">
+        <button class="btn-clear" id="btnClear">Borrar</button>
+        <button class="btn-confirm" id="btnConfirm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: EMAIL ========== -->
+  <div class="modal-overlay" id="emailOverlay">
+    <div class="modal modal-email" id="emailModal">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-activity">Enviar Resumen Mensual</span>
+        </div>
+        <button class="modal-close" id="emailClose">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="email-form">
+        <label class="email-label">Destinatario</label>
+        <input type="email" id="emailTo" class="email-input" placeholder="correo@ejemplo.com" />
+        <label class="email-label">Asunto</label>
+        <input type="text" id="emailSubject" class="email-input" />
+        <label class="email-label">Mensaje adicional</label>
+        <textarea id="emailBody" class="email-textarea" rows="4" placeholder="Mensaje opcional..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-clear" id="emailCancel">Cancelar</button>
+        <button class="btn-confirm" id="emailSend">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Enviar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div class="toast" id="toast"></div>
+
+  <footer class="app-footer">
+    © GMR Canarias
+    <span id="footerClock"></span>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(() => console.log('SW registrado ✓'))
+          .catch(e => console.warn('SW error:', e));
+      });
+    }
+  </script>
+</body>
+</html>
